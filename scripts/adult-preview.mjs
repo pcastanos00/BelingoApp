@@ -1,0 +1,31 @@
+// Visual check of the +18 announcer: node scripts/adult-preview.mjs
+import { chromium } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+
+const base = process.argv[2] || 'http://127.0.0.1:5173';
+const out = new URL('../test-results/screens/', import.meta.url).pathname;
+await mkdir(out, { recursive: true });
+const browser = await chromium.launch({ channel: 'chromium', args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
+const tv = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+const errors = [];
+tv.on('pageerror', (e) => errors.push(e.message));
+await tv.goto(`${base}/host?offline`);
+await tv.evaluate(() => { localStorage.clear(); localStorage.setItem('bingo-90:settings', JSON.stringify({ speech: false })); });
+await tv.reload();
+await tv.waitForTimeout(1500);
+await tv.locator('.home-links [data-act="settings"]').click();
+await tv.waitForTimeout(500);
+await tv.locator('input[name="announcer"][value="picante"] + span').click();
+await tv.waitForTimeout(500);
+await tv.screenshot({ path: `${out}adult-1-confirm.png` });
+await tv.getByRole('button', { name: 'Activar +18' }).click();
+await tv.keyboard.press('Escape');
+await tv.click('[data-act="new"]');
+await tv.click('[data-mode="physical"]');
+await tv.waitForTimeout(2500);
+await tv.keyboard.press('Space');
+await tv.waitForFunction(() => window.__bingo.engine.drawn.length === 1 && !window.__bingo.debug().busy, null, { timeout: 20000 });
+await tv.waitForTimeout(1500);
+await tv.screenshot({ path: `${out}adult-2-game.png` });
+console.log(errors.length ? errors : 'sin errores', await tv.evaluate(() => document.querySelector('#ball-caption').textContent));
+await browser.close();

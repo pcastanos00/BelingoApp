@@ -1,0 +1,43 @@
+/* Glossy CSS bingo ball: coloured shell, white number disc, specular highlight and core shadow. */
+.ball-css {
+  --ball-color: #2f7bff;
+  --size: 48px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  color: #111a27;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: calc(var(--size) * 0.36);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  background:
+    radial-gradient(circle closest-side at 50% 52%, #fffefb 0 63%, rgba(0, 0, 0, 0.22) 66%, transparent 70%),
+    radial-gradient(circle at 34% 26%,
+      color-mix(in srgb, var(--ball-color) 45%, white) 0%,
+      var(--ball-color) 34%,
+      color-mix(in srgb, var(--ball-color) 62%, black) 88%,
+      color-mix(in srgb, var(--ball-color) 40%, black) 100%);
+  box-shadow:
+    inset calc(var(--size) * -0.06) calc(var(--size) * -0.09) calc(var(--size) * 0.14) rgba(0, 0, 0, 0.32),
+    inset calc(var(--size) * 0.03) calc(var(--size) * 0.04) calc(var(--size) * 0.08) rgba(255, 255, 255, 0.3),
+    0 calc(var(--size) * 0.07) calc(var(--size) * 0.14) rgba(0, 0, 0, 0.45);
+}
+.ball-css::after {
+  content: '';
+  position: absolute;
+  left: 15%; top: 7%;
+  width: 40%; height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+.ball-css > span { position: relative; z-index: 1; transform: translateY(0.03em); }
+
+.fly-ball { position: fixed; z-index: 70; pointer-events: none; left: 0; top: 0; will-change: transform; }

@@ -1,0 +1,81 @@
+.game {
+  display: grid;
+  grid-template-columns: 38fr 62fr;
+  grid-template-rows: clamp(56px, 6.6vh, 76px) minmax(0, 1fr) clamp(72px, 9vh, 100px);
+  grid-template-areas: 'top top' 'stage board' 'controls controls';
+  background:
+    radial-gradient(ellipse 45% 70% at 18% 40%, var(--spot), transparent 70%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+}
+
+/* Top bar */
+.topbar {
+  grid-area: top;
+  display: flex; align-items: center; gap: clamp(14px, 2vw, 36px);
+  padding: 0 clamp(14px, 1.6vw, 30px);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent);
+}
+.brand-mini {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-num); font-weight: 800; letter-spacing: -0.05em;
+  font-size: clamp(22px, 1.9vw, 34px);
+  color: var(--gold);
+  text-shadow: 0 2px 0 #a8700f, 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.brand-mini span {
+  font-size: 0.42em; letter-spacing: 0;
+  color: #1b1303; background: var(--gold);
+  border-radius: 999px; padding: 0.2em 0.5em; text-shadow: none;
+  transform: translateY(-0.6em);
+}
+.meta { display: flex; align-items: center; gap: clamp(14px, 2vw, 34px); min-width: 0; flex: 1; }
+.meta-item { display: flex; flex-direction: column; line-height: 1.05; }
+.meta-item span { font-size: 13px; color: var(--muted); font-weight: 500; }
+.meta-item strong { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: clamp(18px, 1.5vw, 28px); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.meta-item strong b { font-weight: 800; }
+.meta-item strong em { font-style: normal; color: var(--muted-2); font-weight: 600; font-size: 0.75em; }
+.meta-line strong { color: var(--green); font-size: clamp(15px, 1.1vw, 20px); font-family: var(--font-ui); font-weight: 650; }
+.progress { flex: 0 1 220px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold)); transform-origin: left; transform: scaleX(0); transition: transform 0.6s var(--ease-out); border-radius: inherit; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.mode-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 16px; border-radius: 99px;
+  font-size: 14px; font-weight: 600; color: var(--warm);
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-2);
+}
+.mode-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.mode-chip.is-running i { background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1.4s ease-in-out infinite; }
+.mode-chip.is-paused i { background: var(--gold); }
+
+/* Stage */
+.stage {
+  grid-area: stage;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border-right: 1px solid var(--line);
+  min-height: 0;
+}
+.stage::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 30% at 50% 100%, rgba(255, 202, 69, 0.07), transparent 70%);
+}
+.stage-3d { position: relative; min-height: 0; overflow: hidden; }
+.stage-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: clamp(10px, 1.4vh, 18px) clamp(14px, 1.6vw, 28px);
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.3));
+}
+.recent { display: flex; align-items: center; gap: clamp(10px, 1vw, 18px); min-width: 0; }
+.label { font-size: 14px; font-weight: 500; color: var(--muted); writing-mode: horizontal-tb; }
+.recent-balls { display: flex; gap: clamp(6px, 0.7vw, 12px); --size: clamp(38px, 3.3vw, 64px); }
+.recent-balls .ball-css { --size: inherit; }
+.recent-balls .ball-css:nth-child(n + 2) { opacity: 0.88; }
+.recent-balls .ball-css:nth-child(n + 4) { opacity: 0.7; }
+.recent-empty { color: var(--muted-2); font-size: 20px; }
+.remaining { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.remaining strong { font-family: var(--font-num); font-weight: 800; font-variant-numeric: tabular-nums; font-size: clamp(28px, 2.6vw, 50px); }
+.remaining span { font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 4px; }

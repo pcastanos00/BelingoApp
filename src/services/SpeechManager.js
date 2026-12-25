@@ -1,0 +1,119 @@
+const UNITS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez',
+  'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte',
+  'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+const TENS = { 3: 'treinta', 4: 'cuarenta', 5: 'cincuenta', 6: 'sesenta', 7: 'setenta', 8: 'ochenta', 9: 'noventa' };
+
+export function numberToWords(n) {
+  if (n < 30) return UNITS[n];
+  const t = Math.floor(n / 10);
+  const u = n % 10;
+  return u ? `${TENS[t]} y ${UNITS[u]}` : TENS[t];
+}
+
+export function callText(n, withDigits = false) {
+  const full = `El ${numberToWords(n)}`;
+  if (!withDigits || n < 10) return full;
+  const digits = String(n).split('').map((d) => numberToWords(Number(d))).join(', ');
+  return `${full}. ${digits.charAt(0).toUpperCase()}${digits.slice(1)}`;
+}
+
+export class SpeechManager {
+  constructor(settings) {
+    this.settings = settings;
+    this.voices = [];
+    this.supported = 'speechSynthesis' in window;
+    this.listeners = new Set();
+    if (this.supported) {
+      this.loadVoices();
+      speechSynthesis.addEventListener?.('voiceschanged', () => this.loadVoices());
+    }
+  }
+
+  onVoices(fn) { this.listeners.add(fn); }
+
+  loadVoices() {
+    const all = speechSynthesis.getVoices();
+    this.voices = all.filter((v) => /^es\b|^es[-_]/i.test(v.lang));
+    this.listeners.forEach((fn) => fn(this.voices));
+  }
+
+  get hasSpanishVoice() { return this.voices.length > 0; }
+
+  pickVoice() {
+    return this.voices.find((v) => v.voiceURI === this.settings.voice)
+      || this.voices.find((v) => /es[-_]ES/i.test(v.lang))
+      || this.voices[0]
+      || null;
+  }
+
+  makeUtterance(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = this.pickVoice();
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang || 'es-ES';
+    utterance.rate = this.settings.speechRate;
+    utterance.volume = this.settings.speechVolume;
+    return utterance;
+  }
+
+  sayOne(text, onStart) {
+    return new Promise((resolve) => {
+      const u = this.makeUtterance(text);
+      // Some engines never fire "end"; cap the wait so the game never stalls.
+      const guard = setTimeout(resolve, 2500 + text.length * 120);
+      const done = () => { clearTimeout(guard); resolve(); };
+      u.onend = done;
+      u.onerror = done;
+      if (onStart) u.onstart = onStart;
+      speechSynthesis.speak(u);
+    });
+  }
+
+  /**
+   * Speaks "El quince, la niña bonita" (and the digits if enabled). `onPhrase` fires when the
+   * phrase starts being spoken so the caption appears in sync. Calls never interrupt each other.
+   */
+  speak(number, { phrase = null, onPhrase } = {}) {
+    const run = async () => {
+      const enabled = this.supported && this.settings.speech && !this.settings.muted;
+      if (!enabled) {
+        if (phrase) setTimeout(() => onPhrase?.(), 450);
+        return;
+      }
+      const head = callText(number);
+      if (phrase) {
+        if (this.settings.announcer === 'picante') {
+          let shown = false;
+          const show = () => { if (!shown) { shown = true; onPhrase?.(); } };
+          const fallback = setTimeout(show, 400);
+          await this.sayOne(phrase, () => { clearTimeout(fallback); show(); });
+          clearTimeout(fallback);
+          show();
+        } else {
+          await this.sayOne(head);
+          let shown = false;
+          const show = () => { if (!shown) { shown = true; onPhrase?.(); } };
+          const fallback = setTimeout(show, 400);
+          await this.sayOne(phrase, () => { clearTimeout(fallback); show(); });
+          clearTimeout(fallback);
+          show();
+        }
+      } else {
+        await this.sayOne(head);
+      }
+      if (this.settings.digits && number >= 10) {
+        await this.sayOne(String(number).split('').map((d) => numberToWords(Number(d))).join(', '));
+      }
+    };
+    this.queue = (this.queue || Promise.resolve()).then(run, run);
+    return this.queue;
+  }
+
+  /** Resolves when everything queued so far has been spoken. */
+  whenIdle() { return this.queue || Promise.resolve(); }
+
+  stop() {
+    if (this.supported) speechSynthesis.cancel();
+    this.queue = Promise.resolve();
+  }
+}

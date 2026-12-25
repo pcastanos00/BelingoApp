@@ -1,0 +1,13 @@
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #fff !important; overflow: visible !important; height: auto; }
+  body > *:not(#app), #app > *:not(#cards) { display: none !important; }
+  #cards { position: static !important; display: block !important; overflow: visible; background: #fff; }
+  .cg-top, .cg-panel, .sheet-label { display: none !important; }
+  .cg-body, .cg-preview { display: block; padding: 0; overflow: visible; }
+  .sheets { display: block; max-width: none; }
+  .sheet-wrap { container-type: normal; break-after: page; page-break-after: always; }
+  .sheet-wrap:last-child { break-after: auto; page-break-after: auto; }
+  .a4 { --mm: 1mm; width: 210mm; height: 297mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

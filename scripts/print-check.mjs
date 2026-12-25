@@ -1,0 +1,21 @@
+// Renders the browser print output and the PDF for a layout: node scripts/print-check.mjs [2|4|6]
+import { chromium } from '@playwright/test';
+const per = process.argv[2] || '2';
+const out = new URL('../test-results/screens/', import.meta.url).pathname;
+const browser = await chromium.launch({ channel: 'chromium' });
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, acceptDownloads: true });
+await page.goto('http://127.0.0.1:5173/host?offline');
+await page.evaluate(() => { localStorage.clear(); localStorage.setItem('bingo-90:settings', JSON.stringify({ speech: false })); });
+await page.reload();
+await page.getByRole('button', { name: 'Generador de cartones' }).click();
+await page.locator(`input[name="cg-per"][value="${per}"]`).locator('..').click();
+await page.waitForTimeout(400);
+await page.screenshot({ path: `${out}print-${per}-screen.png` });
+await page.evaluate(() => document.body.classList.add('printing-cards'));
+await page.emulateMedia({ media: 'print' });
+await page.pdf({ path: `${out}print-${per}-browser.pdf`, preferCSSPageSize: true, printBackground: true });
+await page.emulateMedia({ media: 'screen' });
+const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar PDF' }).click()]);
+await dl.saveAs(`${out}print-${per}-download.pdf`);
+await browser.close();
+console.log('ok');

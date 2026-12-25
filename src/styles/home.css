@@ -1,0 +1,99 @@
+.home {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 42%, var(--spot), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(40, 120, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.home-top {
+  position: relative; z-index: 2;
+  display: flex; justify-content: flex-end; align-items: center;
+  padding: clamp(16px, 3vh, 36px) clamp(20px, 4vw, 64px) 0;
+}
+.home-top-actions { display: flex; gap: 10px; }
+
+.home-hero {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2vw;
+  padding: 0 clamp(20px, 5vw, 96px) clamp(16px, 4vh, 48px);
+  min-height: 0;
+}
+.home-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; }
+
+.logo { position: relative; margin: 0; line-height: 0.82; perspective: 600px; }
+.logo-word {
+  display: block;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: clamp(64px, 8vw, 168px);
+  white-space: nowrap;
+  letter-spacing: -0.06em;
+  color: var(--gold);
+  text-shadow:
+    0 1px 0 #e7ad2d, 0 2px 0 #dca026, 0 3px 0 #d0931f, 0 4px 0 #c38719, 0 5px 0 #b67b14,
+    0 6px 0 #a86f10, 0 7px 0 #9a630c, 0 8px 0 #8b5709,
+    0 14px 18px rgba(0, 0, 0, 0.45), 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 80px rgba(255, 190, 60, 0.18);
+}
+.logo-word span { display: inline-block; }
+.logo-word span:nth-child(2), .logo-word span:nth-child(4), .logo-word span:nth-child(6) {
+  color: var(--warm);
+  text-shadow:
+    0 1px 0 #d7e2f0, 0 2px 0 #c6d4e6, 0 3px 0 #b3c4da, 0 4px 0 #a0b3cc, 0 5px 0 #8ca1bd,
+    0 6px 0 #788fae, 0 7px 0 #657d9e, 0 8px 0 #546c8e,
+    0 14px 18px rgba(0, 0, 0, 0.45), 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+.logo-ball {
+  --size: clamp(64px, 7.5vw, 150px);
+  position: absolute; right: calc(var(--size) * -0.92); top: calc(var(--size) * -0.5);
+  font-size: calc(var(--size) * 0.34);
+  transform: rotate(14deg);
+}
+.tagline {
+  margin: clamp(22px, 4vh, 44px) 0 clamp(26px, 5vh, 52px);
+  font-size: clamp(18px, 1.6vw, 28px);
+  font-weight: 400;
+  color: #c3d2e6;
+  letter-spacing: 0.01em;
+}
+.home-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-xl { height: clamp(56px, 6.4vh, 72px); padding: 0 clamp(22px, 2vw, 34px); font-size: clamp(17px, 1.25vw, 21px); border-radius: 16px; }
+.btn-xl small { display: block; margin-left: 4px; }
+.home-links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: clamp(20px, 3.4vh, 36px); }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 2px;
+  color: var(--muted); font-size: 16px; font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.link-btn:hover { color: var(--warm); border-color: var(--line-2); }
+
+.home-drum { position: relative; height: 100%; min-height: 0; }
+.drum-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+
+/* CSS drum used when WebGL is unavailable */
+.is-fallback { display: grid; place-items: center; }
+.fb-drum { position: relative; width: min(80%, 60vh); aspect-ratio: 1 / 1.1; }
+.fb-cage {
+  position: absolute; inset: 0 0 18% 0; border-radius: 50%;
+  border: 6px solid rgba(220, 235, 250, 0.55);
+  background: radial-gradient(circle at 38% 28%, rgba(255, 255, 255, 0.2), transparent 30%), rgba(60, 130, 200, 0.12);
+  box-shadow: inset 0 0 40px rgba(140, 200, 255, 0.2), 0 30px 50px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.fb-balls i {
+  position: absolute; width: 11%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff 0 6%, var(--c) 12% 60%, color-mix(in srgb, var(--c) 50%, black));
+  translate: -50% -50%;
+}
+.fb-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(220, 235, 250, 0.35); }
+.fb-ring.r1 { transform: scaleX(0.4); }
+.fb-ring.r2 { transform: scaleY(0.4); }
+.fb-stand { position: absolute; left: 10%; right: 10%; bottom: 0; height: 16%; border-radius: 50%; background: linear-gradient(#e7bf55, #7d5b18); }
+.fb-hero { --size: min(38vh, 26vw); position: absolute; right: 6%; bottom: 6%; }
+.tagline em { font-style: italic; font-weight: 600; color: var(--gold-2); }

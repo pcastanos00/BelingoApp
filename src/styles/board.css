@@ -1,0 +1,64 @@
+.board-wrap {
+  grid-area: board;
+  container-type: size;
+  display: grid; place-items: center;
+  padding: clamp(10px, 1.8vh, 26px) clamp(12px, 1.8vw, 36px);
+  min-height: 0;
+}
+.board {
+  --gap: clamp(4px, 1.15cqmin, 16px);
+  --cell: min((100cqw - 9 * var(--gap)) / 10, (100cqh - 8 * var(--gap)) / 9);
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(10, var(--cell));
+  grid-template-rows: repeat(9, var(--cell));
+  gap: var(--gap);
+}
+.tile {
+  --size: var(--cell);
+  position: relative;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: calc(var(--cell) * 0.36);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: #8fa7c7;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--navy-2) 85%, white 6%), var(--navy) 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 calc(var(--cell) * -0.06) calc(var(--cell) * 0.12) rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(140, 180, 230, 0.08);
+  transition: color 0.3s;
+}
+.tile-num { position: relative; z-index: 1; }
+
+.tile.drawn {
+  color: #111a27;
+  font-weight: 800;
+  background:
+    radial-gradient(circle closest-side at 50% 52%, #fffefb 0 63%, rgba(0, 0, 0, 0.22) 66%, transparent 70%),
+    radial-gradient(circle at 34% 26%,
+      color-mix(in srgb, var(--ball-color) 45%, white) 0%,
+      var(--ball-color) 34%,
+      color-mix(in srgb, var(--ball-color) 62%, black) 88%,
+      color-mix(in srgb, var(--ball-color) 40%, black) 100%);
+  box-shadow:
+    inset calc(var(--cell) * -0.05) calc(var(--cell) * -0.08) calc(var(--cell) * 0.12) rgba(0, 0, 0, 0.3),
+    inset calc(var(--cell) * 0.03) calc(var(--cell) * 0.04) calc(var(--cell) * 0.08) rgba(255, 255, 255, 0.3),
+    0 calc(var(--cell) * 0.06) calc(var(--cell) * 0.14) rgba(0, 0, 0, 0.45),
+    0 0 calc(var(--cell) * 0.3) color-mix(in srgb, var(--ball-color) 35%, transparent);
+}
+.tile.drawn::after {
+  content: ''; position: absolute; left: 15%; top: 7%; width: 40%; height: 26%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 72%);
+  transform: rotate(-28deg);
+}
+.tile.last { z-index: 2; }
+.tile.last::before {
+  content: ''; position: absolute; inset: calc(var(--cell) * -0.1); border-radius: 50%;
+  border: calc(var(--cell) * 0.06) solid var(--gold);
+  box-shadow: 0 0 calc(var(--cell) * 0.35) rgba(255, 202, 69, 0.75), inset 0 0 calc(var(--cell) * 0.15) rgba(255, 202, 69, 0.5);
+  animation: ringPulse 1.6s ease-in-out infinite;
+}
