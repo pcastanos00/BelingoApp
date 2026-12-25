@@ -43,14 +43,21 @@ export class SpeechManager {
     this.unlocked = true;
     try {
       speechSynthesis.resume();
-      const utterance = new SpeechSynthesisUtterance(' ');
+      const utterance = new SpeechSynthesisUtterance('.');
       utterance.lang = 'es-ES';
-      utterance.volume = 0;
-      utterance.rate = 1;
+      utterance.volume = 0.01;
+      utterance.rate = 2;
       speechSynthesis.speak(utterance);
     } catch {
       this.unlocked = false;
     }
+  }
+
+  testVoice() {
+    if (!this.supported) return Promise.resolve(false);
+    this.unlock();
+    this.unlocked = true;
+    return this.sayOne('Prueba de voz. El cuarenta y dos.').then(() => true);
   }
 
   onVoices(fn) { this.listeners.add(fn); }

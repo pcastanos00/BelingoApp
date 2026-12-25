@@ -860,6 +860,18 @@ const actions = {
     settingsPanel.close();
     await openPhraseEditor(dialog, announcer, { toast });
   },
+  'test-voice': async () => {
+    if (!speech.supported) {
+      toast('Este navegador no dispone de síntesis de voz.');
+      return;
+    }
+    if (settings.muted || settings.speechVolume === 0) {
+      toast('Desactiva el silencio y sube el volumen de voz para probarla.');
+      return;
+    }
+    const ok = await speech.testVoice();
+    toast(ok ? 'Voz probada. Si no la oyes, revisa el silencio del iPhone.' : 'No se ha podido reproducir la voz.');
+  },
   room: () => openRoomDialog(),
   restart: confirmRestart,
 };

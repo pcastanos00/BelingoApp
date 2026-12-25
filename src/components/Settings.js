@@ -60,6 +60,7 @@ export class SettingsPanel {
         <section><h3>Locución</h3>
           <label class="row switch"><span>Cantar los números</span><input type="checkbox" name="speech" role="switch"></label>
           <label class="row"><span>Voz</span><select name="voice"></select></label>
+          <button class="btn btn-ghost wide" data-act="test-voice">${icon('play')}<span>Probar voz</span></button>
           <label class="row range"><span>Volumen de voz <output data-for="speechVolume"></output></span><input type="range" name="speechVolume" min="0" max="1" step="0.05"></label>
           <label class="row range"><span>Velocidad <output data-for="speechRate"></output></span><input type="range" name="speechRate" min="0.6" max="1.4" step="0.05"></label>
           <label class="row switch"><span>Decir también las cifras<small>«El cuarenta y dos. Cuatro, dos»</small></span><input type="checkbox" name="digits" role="switch"></label>

@@ -238,7 +238,7 @@ describe('Locutor', async () => {
       handlers.pointerdown();
       expect(manager.unlocked).toBe(true);
       expect(spoken).toHaveLength(1);
-      expect(spoken[0]).toMatchObject({ text: ' ', volume: 0, lang: 'es-ES' });
+      expect(spoken[0]).toMatchObject({ text: '.', volume: 0.01, lang: 'es-ES' });
     } finally {
       globalThis.window = oldWindow;
       globalThis.speechSynthesis = oldSpeech;
