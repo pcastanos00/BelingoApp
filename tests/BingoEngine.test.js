@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { BingoEngine, PHASES, secureRandomInt } from '../src/core/BingoEngine.js';
 import { generateCard, generateSeries, generateCards } from '../src/core/CardGenerator.js';
-import { callText, numberToWords } from '../src/services/SpeechManager.js';
+import { callText, numberToWords, SpeechManager } from '../src/services/SpeechManager.js';
 
 function drawOne(engine) {
   const n = engine.beginDraw();
@@ -213,5 +213,36 @@ describe('Locutor', async () => {
     expect(new Announcer(store, { announcer: 'familiar' }).phraseFor(48)).toBe('¡sale el bizcocho!');
     a.restore('picante');
     expect(a.phraseFor(48)).toBe(original);
+  });
+
+  it('desbloquea SpeechSynthesis durante el primer gesto del usuario', () => {
+    const handlers = {};
+    const spoken = [];
+    const oldWindow = globalThis.window;
+    const oldSpeech = globalThis.speechSynthesis;
+    const oldUtterance = globalThis.SpeechSynthesisUtterance;
+    globalThis.window = { addEventListener: (name, fn) => { handlers[name] = fn; } };
+    globalThis.speechSynthesis = {
+      getVoices: () => [],
+      addEventListener() {},
+      resume() {},
+      speak: (u) => spoken.push(u),
+    };
+    globalThis.window.speechSynthesis = globalThis.speechSynthesis;
+    globalThis.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+    try {
+      const manager = new SpeechManager({ announcer: 'familiar' });
+      expect(manager.unlocked).toBe(false);
+      handlers.pointerdown();
+      expect(manager.unlocked).toBe(true);
+      expect(spoken).toHaveLength(1);
+      expect(spoken[0]).toMatchObject({ text: ' ', volume: 0, lang: 'es-ES' });
+    } finally {
+      globalThis.window = oldWindow;
+      globalThis.speechSynthesis = oldSpeech;
+      globalThis.SpeechSynthesisUtterance = oldUtterance;
+    }
   });
 });

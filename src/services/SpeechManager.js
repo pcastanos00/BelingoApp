@@ -23,9 +23,33 @@ export class SpeechManager {
     this.voices = [];
     this.supported = 'speechSynthesis' in window;
     this.listeners = new Set();
+    this.unlocked = false;
     if (this.supported) {
       this.loadVoices();
       speechSynthesis.addEventListener?.('voiceschanged', () => this.loadVoices());
+      const unlock = () => this.unlock();
+      window.addEventListener('pointerdown', unlock, { once: true });
+      window.addEventListener('touchend', unlock, { once: true });
+      window.addEventListener('keydown', unlock, { once: true });
+    }
+  }
+
+  /**
+   * Safari blocks later speech calls unless the speech engine was first invoked
+   * inside a user gesture. A zero-volume utterance authorises it without saying anything.
+   */
+  unlock() {
+    if (!this.supported || this.unlocked) return;
+    this.unlocked = true;
+    try {
+      speechSynthesis.resume();
+      const utterance = new SpeechSynthesisUtterance(' ');
+      utterance.lang = 'es-ES';
+      utterance.volume = 0;
+      utterance.rate = 1;
+      speechSynthesis.speak(utterance);
+    } catch {
+      this.unlocked = false;
     }
   }
 

@@ -21,9 +21,32 @@ export class AudioManager {
     this.cache = new Map();
     this.missing = new Set();
     this.unlocked = false;
-    const unlock = () => { this.unlocked = true; };
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('keydown', unlock, { once: true });
+    this.unlockHandlers = new Map();
+    const unlock = () => this.unlock();
+    for (const event of ['pointerdown', 'touchend', 'keydown']) {
+      window.addEventListener(event, unlock);
+      this.unlockHandlers.set(event, unlock);
+    }
+  }
+
+  unlock() {
+    if (this.unlocked) return;
+    this.unlocked = true;
+    for (const event of this.unlockHandlers.keys()) {
+      window.removeEventListener(event, this.unlockHandlers.get(event));
+    }
+    // Safari permits later HTMLAudioElement playback when the same element
+    // was first started inside the initial touch/keyboard gesture.
+    for (const audio of this.cache.values()) {
+      const volume = audio.volume;
+      audio.volume = 0;
+      const result = audio.play();
+      result?.then(() => {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.volume = volume;
+      }).catch(() => { audio.volume = volume; });
+    }
   }
 
   get volume() {
@@ -55,7 +78,7 @@ export class AudioManager {
     if (!this.unlocked || this.volume === 0 || this.missing.has(name)) return null;
     const base = this.load(name);
     if (!base || base.readyState < 2) return null;
-    const node = loop ? base : base.cloneNode();
+    const node = base;
     node.loop = loop;
     node.volume = Math.min(1, this.volume * volume);
     node.currentTime = 0;
