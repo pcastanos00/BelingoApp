@@ -1,0 +1,1321 @@
+{
+ "version": 1,
+ "description": "Repertorio del locutor. origin: 'tradicional' (dicho popular español) o 'inventada' (rima o mote creado para esta aplicación). family: apta para todos los públicos. adult: expresión picante, solo para el modo +18.",
+ "numbers": {
+  "1": [
+   {
+    "text": "el más pequeño",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "el primero de la fila",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El uno, me gustan todos y no me como ninguno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "2": [
+   {
+    "text": "el patito",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "pareja de baile",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El dos, quítate las bragas, que estamos solos los dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "3": [
+   {
+    "text": "¡a la de tres!",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "tres en raya",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El tres, lo que te cuelga no son los pies",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "4": [
+   {
+    "text": "la silla",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "las cuatro esquinitas",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El cuatro, mucho tamaño para tan poco aparato",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "5": [
+   {
+    "text": "los dedos de la mano",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "¡pega un brinco!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cinco, por el culo te la hinco",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "6": [
+   {
+    "text": "las cuerdas de la guitarra",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "¡a ver si lo tenéis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El seis, mucho presumir de lo que nunca hacéis",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "7": [
+   {
+    "text": "el de la suerte",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "las siete vidas del gato",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El siete, agáchate y mira el paquete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "8": [
+   {
+    "text": "el bizcocho",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "las gafas de la abuela",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ocho, por el culo te la embrocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "9": [
+   {
+    "text": "la pipa del abuelo",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "¡fuera, que llueve!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El nueve, tócamelo, a ver si se mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "10": [
+   {
+    "text": "el de Pelé",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "¡de diez!",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El diez, ayer dijiste que nunca más y hoy repites otra vez",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "11": [
+   {
+    "text": "las dos columnas",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "los dos palillos",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El once, dos palitos y ninguno responde",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "12": [
+   {
+    "text": "las campanadas",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "la docena de huevos",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El doce, arrímate, que quiero roce",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "13": [
+   {
+    "text": "la mala suerte",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "martes y trece",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El trece, cuanto más presume, menos le crece",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "14": [
+   {
+    "text": "el que nunca se tuerce",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "San Valentín",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El catorce, San Valentín, hoy se folla aunque se fuerce el somier",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "15": [
+   {
+    "text": "la niña bonita",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El quince, la niña bonita ya tiene un amante y dos divorcios",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "16": [
+   {
+    "text": "¡mirad bien lo que tenéis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "los dulces años",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El dieciséis, centímetros que en vuestra vida tendréis",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "17": [
+   {
+    "text": "¡ponte el gorrete!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "¡que nadie se despiste!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El diecisiete, mucho envoltorio para tan poco paquete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "18": [
+   {
+    "text": "la mayoría de edad",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "ya puede votar",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El dieciocho, ni mide veinte ni llega a ocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "19": [
+   {
+    "text": "¡a ver quién se mueve!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El diecinueve, sopla un poquito, que igual se mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "20": [
+   {
+    "text": "los veinte duros",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "¡qué buena gente!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veinte, con esa minifalda hasta el cura se arrepiente",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "21": [
+   {
+    "text": "¡como ninguno!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veintiuno, tanto polvo y sin pasar el plumero ni uno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "22": [
+   {
+    "text": "los dos patitos",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "los patitos del estanque",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veintidós, cuatro tetas valen más que dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "23": [
+   {
+    "text": "¡del derecho y del revés!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veintitrés, las bragas del derecho y el tanga del revés",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "24": [
+   {
+    "text": "Nochebuena",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "las horas del día",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veinticuatro, mucho gemido y demasiado teatro",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "25": [
+   {
+    "text": "Navidad",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "¡que pega un brinco!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veinticinco, con dos cubatas hasta contigo brinco",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "26": [
+   {
+    "text": "¡qué bien lo veis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veintiséis, apagad la luz, que así mejoráis los seis",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "27": [
+   {
+    "text": "¡ahí va el cohete!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veintisiete, disimula, que te he visto mirar el paquete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "28": [
+   {
+    "text": "los Santos Inocentes",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El veintiocho, te prometió veinte y te enseñó ocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "29": [
+   {
+    "text": "el que solo sale en bisiesto",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El veintinueve, cambia las pilas, que eso ya ni se mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "30": [
+   {
+    "text": "¡quién los aparenta!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta, se quitó la faja y reventó la cremallera de enfrente",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "31": [
+   {
+    "text": "Nochevieja",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "¡las uvas!",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El treinta y uno, tres amantes y satisfecho ninguno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "32": [
+   {
+    "text": "¡qué calor!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta y dos, en esa ducha cabemos los dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "33": [
+   {
+    "text": "la edad de Cristo",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "¡diga treinta y tres!",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El treinta y tres, la edad de Cristo y todavía virgen, Andrés",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "34": [
+   {
+    "text": "¡qué buen rato!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta y cuatro, me pediste guerra y duraste un rato",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "35": [
+   {
+    "text": "¡de un brinco!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta y cinco, tú pega un salto, que yo me arrimo",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "36": [
+   {
+    "text": "¡qué bien lo hacéis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta y seis, las fotos que mandáis y luego borráis",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "37": [
+   {
+    "text": "la fiebrecilla",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta y siete, se rompió la cama y acabamos en el retrete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "38": [
+   {
+    "text": "¡como un bizcocho!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta y ocho, le pedí un café y me enseñó el bizcocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "39": [
+   {
+    "text": "¡que nadie se mueva!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El treinta y nueve, ni con Viagra se le mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "40": [
+   {
+    "text": "las cuarenta, como en el tute",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "los cuarenta principales",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El cuarenta, con tanta curva el pantalón revienta",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "41": [
+   {
+    "text": "¡aquí no falta ninguno!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y uno, mucho calentar y al final no moja ninguno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "42": [
+   {
+    "text": "¡válgame Dios!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y dos, una cama pequeña y qué grandes los dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "43": [
+   {
+    "text": "¡mira a ver si lo ves!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y tres, dos copas de más y sin bragas otra vez",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "44": [
+   {
+    "text": "las dos sillitas",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y cuatro, mucho ruido para tan poco rato",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "45": [
+   {
+    "text": "¡salta y brinco!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y cinco, antes hacía el salto del tigre y ahora me esguinzo",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "46": [
+   {
+    "text": "¡atentos, que lo veréis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y seis, con las luces apagadas todos parecéis un diez",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "47": [
+   {
+    "text": "¡el que lo tenga, que lo apriete!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y siete, qué alegría cuando llegó el del paquete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "48": [
+   {
+    "text": "¡sale el bizcocho!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y ocho, dijo que era un tigre y resultó ser Pinocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "49": [
+   {
+    "text": "¡que se mueve, que se mueve!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cuarenta y nueve, el marido de viaje y el cabecero se mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "50": [
+   {
+    "text": "medio siglo",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "las bodas de oro",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El cincuenta, tanta leche y la vaca en venta",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "51": [
+   {
+    "text": "¡vamos uno a uno!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y uno, tres follamigos y amigo ninguno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "52": [
+   {
+    "text": "¡todos a una voz!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y dos, se quitó el sujetador y aplaudimos los dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "53": [
+   {
+    "text": "¡otra vez!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y tres, acabamos desnudos y no sé ni quién es",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "54": [
+   {
+    "text": "¡vámonos al teatro!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y cuatro, le pedí que me empotrara y me hizo un armario",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "55": [
+   {
+    "text": "¡doble brinco!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "los dos cincos",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y cinco, dos veces cinco, tú ya sabes lo que te hinco",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "56": [
+   {
+    "text": "¡ya me diréis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y seis, lo que pasó en el jacuzzi no lo contéis",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "57": [
+   {
+    "text": "¡pica el billete!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y siete, ese masaje no venía en el paquete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "58": [
+   {
+    "text": "pan y bizcocho",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y ocho, me prometiste una noche de pasión y te dormiste a las ocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "59": [
+   {
+    "text": "¡nieve, nieve!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El cincuenta y nueve, la tiene de adorno porque ni se mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "60": [
+   {
+    "text": "las bodas de diamante",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El sesenta, más experiencia que resistencia, pero se intenta",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "61": [
+   {
+    "text": "¡a por el desayuno!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y uno, me prometió tres polvos y no llegó ni a uno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "62": [
+   {
+    "text": "¡adiós, adiós!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y dos, uno encima del otro y al fisio los dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "63": [
+   {
+    "text": "¡cuéntalo otra vez!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y tres, me pidió que le hablara en francés y acabamos del revés",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "64": [
+   {
+    "text": "¡como un gato!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y cuatro, se bajó los pantalones y se acabó el espectáculo",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "65": [
+   {
+    "text": "la jubilación",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El sesenta y cinco, jubilado del trabajo, autónomo del vicio",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "66": [
+   {
+    "text": "los dos caracoles",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y seis, un sesenta y nueve de dos que no se hablan",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "67": [
+   {
+    "text": "¡vaya filete!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y siete, vaya dos melones y qué poco sujetete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "68": [
+   {
+    "text": "¡qué buen bizcocho!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y ocho, se quitó las bragas y olía a chocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "69": [
+   {
+    "text": "del derecho y del revés",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El sesenta y nueve, tú no hables, que se te mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "70": [
+   {
+    "text": "¡el que se presenta!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta, el sesenta y nueve con uno que comenta",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "71": [
+   {
+    "text": "¡no falta ninguno!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta y uno, en el viaje del Imserso no duerme ninguno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "72": [
+   {
+    "text": "¡a la una y a las dos!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta y dos, una Viagra para él y una noche en vela para los dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "73": [
+   {
+    "text": "¡las manos a los pies!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta y tres, se quitó la dentadura y mejoró el francés",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "74": [
+   {
+    "text": "¡ponte el zapato!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta y cuatro, la cama articulada también sirve para el arrebato",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "75": [
+   {
+    "text": "las bodas de brillantes",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El setenta y cinco, con la cadera nueva ya vuelvo a dar brincos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "76": [
+   {
+    "text": "¡fijaos bien lo que tenéis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta y seis, abuelos de día y de noche no preguntéis",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "77": [
+   {
+    "text": "las dos banderas",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "las dos banderitas",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "El setenta y siete, dos bastones y un buen paquete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "78": [
+   {
+    "text": "¡cuidado con el bizcocho!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta y ocho, se quitó la bata y se me atragantó el bizcocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "79": [
+   {
+    "text": "¡atentos, que llueve!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El setenta y nueve, la abuela está quieta, pero el colchón se mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "80": [
+   {
+    "text": "los años de la Movida",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta, a la tercera embestida, la cama revienta",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "81": [
+   {
+    "text": "¡van de uno en uno!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y uno, cuatro pretendientes y con dientes ninguno",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "82": [
+   {
+    "text": "el Mundial de Naranjito",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y dos, quítate el audífono, que hoy gritamos los dos",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "83": [
+   {
+    "text": "¡dale la vuelta al revés!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y tres, con el marcapasos a ciento diez",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "84": [
+   {
+    "text": "¡pasa el plato!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y cuatro, pidió una postura nueva y acabó en el traumatólogo",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "85": [
+   {
+    "text": "¡dale un brinco!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y cinco, con bastón para andar y sin él para el vicio",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "86": [
+   {
+    "text": "¡ya lo veréis!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y seis, la abuela tiene OnlyFans y vosotros ni lo sabéis",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "87": [
+   {
+    "text": "¡quien lo tenga, que lo apriete!",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y siete, se quedó sin pilas el juguete",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "88": [
+   {
+    "text": "los dos gorditos",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "los dos muñecos de nieve",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y ocho, cuatro tetas encima de un bizcocho",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "89": [
+   {
+    "text": "el penúltimo",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "El ochenta y nueve, el abuelo se ha venido y la abuela ni se mueve",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ],
+  "90": [
+   {
+    "text": "el abuelo",
+    "origin": "tradicional",
+    "family": true
+   },
+   {
+    "text": "el último de la fila",
+    "origin": "inventada",
+    "family": true
+   },
+   {
+    "text": "¡El noventa! Suelta esas dos bolas, que esas no entran en la cuenta",
+    "origin": "inventada",
+    "family": false,
+    "adult": true
+   }
+  ]
+ }
+}
