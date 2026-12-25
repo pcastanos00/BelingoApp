@@ -29,7 +29,7 @@ export class Lobby {
         <p class="room-code" id="lobby-code"></p>
         <p class="join-url" id="lobby-url"></p>
         <label class="ip-pick" id="ip-pick" hidden><span>Red</span><select id="lobby-ip"></select></label>
-        <p class="join-help">Conecta el móvil a la misma wifi y escanea el código.</p>
+        <p class="join-help">Escanea el QR o abre el enlace en el móvil.</p>
       </section>
       <section class="lobby-players">
         <header><h2>Jugadores</h2><span class="player-count" id="lobby-count"></span></header>
