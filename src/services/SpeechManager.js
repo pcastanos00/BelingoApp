@@ -17,6 +17,23 @@ export function callText(n, withDigits = false) {
   return `${full}. ${digits.charAt(0).toUpperCase()}${digits.slice(1)}`;
 }
 
+export function prizeSpeech(value) {
+  const text = String(value ?? '').trim();
+  if (!text) return '';
+  const money = text.replace(/\s*(€|euros?)$/i, '').replace(',', '.');
+  if (!/^\d+(\.\d{1,2})?$/.test(money)) return text;
+  const [euros, cents] = money.split('.');
+  const spokenEuros = `${Number(euros)} ${Number(euros) === 1 ? 'euro' : 'euros'}`;
+  const spokenCents = cents ? Number(cents.padEnd(2, '0')) : 0;
+  return spokenCents ? `${spokenEuros} con ${spokenCents} céntimos` : spokenEuros;
+}
+
+export function winText(kind, prize) {
+  const subject = kind === 'line' ? 'la línea' : 'el bingo';
+  const amount = prizeSpeech(prize);
+  return `¡Enhorabuena por ${subject}!${amount ? ` Has ganado ${amount}.` : ''}`;
+}
+
 export function spanishVoiceScore(voice) {
   const identity = `${voice.name || ''} ${voice.voiceURI || ''}`.toLowerCase();
   let score = 0;

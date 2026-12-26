@@ -10,6 +10,8 @@ export const DEFAULT_SETTINGS = {
   speech: true,
   digits: false,
   repeatCall: false,
+  prizeLine: '',
+  prizeBingo: '',
   voice: '',
   animations: true,
   quality: 'auto',
@@ -65,6 +67,10 @@ export class SettingsPanel {
           <label class="row range"><span>Velocidad <output data-for="speechRate"></output></span><input type="range" name="speechRate" min="0.6" max="1.4" step="0.05"></label>
           <label class="row switch"><span>Decir también las cifras<small>«El cuarenta y dos. Cuatro, dos»</small></span><input type="checkbox" name="digits" role="switch"></label>
           <label class="row switch"><span>Repetir cada número</span><input type="checkbox" name="repeatCall" role="switch"></label>
+        </section>
+        <section><h3>Premios</h3>
+          <label class="row"><span>Línea (€)</span><input type="text" name="prizeLine" inputmode="decimal" maxlength="12" placeholder="Sin premio" autocomplete="off"></label>
+          <label class="row"><span>Bingo (€)</span><input type="text" name="prizeBingo" inputmode="decimal" maxlength="12" placeholder="Sin premio" autocomplete="off"></label>
         </section>
         <section><h3>Sonido</h3>
           <label class="row range"><span>Volumen de efectos <output data-for="effectsVolume"></output></span><input type="range" name="effectsVolume" min="0" max="1" step="0.05"></label>

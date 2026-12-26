@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { BingoEngine, PHASES, secureRandomInt } from '../src/core/BingoEngine.js';
 import { generateCard, generateSeries, generateCards } from '../src/core/CardGenerator.js';
-import { callText, numberToWords, spanishVoiceScore, SpeechManager } from '../src/services/SpeechManager.js';
+import { callText, numberToWords, spanishVoiceScore, SpeechManager, winText } from '../src/services/SpeechManager.js';
 
 function drawOne(engine) {
   const n = engine.beginDraw();
@@ -274,5 +274,12 @@ describe('Locutor', async () => {
     manager.settings.muted = false;
     await manager.speakStatus('Empieza la partida.');
     expect(spoken).toEqual(['Empieza la partida.']);
+  });
+
+  it('anuncia la enhorabuena con el premio configurado', () => {
+    expect(winText('line', '50')).toBe('¡Enhorabuena por la línea! Has ganado 50 euros.');
+    expect(winText('bingo', '1 €')).toBe('¡Enhorabuena por el bingo! Has ganado 1 euro.');
+    expect(winText('bingo', '12,5')).toBe('¡Enhorabuena por el bingo! Has ganado 12 euros con 50 céntimos.');
+    expect(winText('line', '')).toBe('¡Enhorabuena por la línea!');
   });
 });

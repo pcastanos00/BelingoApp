@@ -6,7 +6,7 @@ import './styles/index.css';
 import { gsap } from 'gsap';
 import { BingoEngine, PHASES } from './core/BingoEngine.js';
 import { StorageManager } from './services/StorageManager.js';
-import { SpeechManager } from './services/SpeechManager.js';
+import { SpeechManager, winText } from './services/SpeechManager.js';
 import { AudioManager } from './services/AudioManager.js';
 import { BingoDrum, webglAvailable } from './components/BingoDrum.js';
 import { FallbackDrum } from './components/FallbackDrum.js';
@@ -701,7 +701,7 @@ async function openCheck(kind) {
       renderGame();
       audio.play('line');
       audio.play('applause', { volume: 0.6 });
-      speech.speakStatus('¡Línea! Enhorabuena.');
+      speech.speakStatus(winText('line', settings.prizeLine));
       await celebrations.line({ cardLabel: result.label });
       if (wasRunning) startAuto();
       else if (settings.mode === 'auto') engine.pause();
@@ -712,7 +712,7 @@ async function openCheck(kind) {
       renderGame();
       audio.play('bingo');
       audio.play('applause');
-      speech.speakStatus('¡Bingo! Enhorabuena a los ganadores. La partida ha terminado.');
+      speech.speakStatus(winText('bingo', settings.prizeBingo));
       const choice = await celebrations.bingo({ ...engine.state, drawn: engine.drawn, cardLabel: result.label });
       if (choice === 'new') startNewGame();
       renderGame();
@@ -1051,7 +1051,7 @@ async function onRemotePrize(p) {
   if (p.kind === 'line') {
     audio.play('line');
     audio.play('applause', { volume: 0.6 });
-    speech.speakStatus('¡Línea! Enhorabuena.');
+    speech.speakStatus(winText('line', settings.prizeLine));
     renderGame();
     await celebrations.line({ ...opts, drawn: engine.drawn });
     await engine.continue();
@@ -1061,7 +1061,7 @@ async function onRemotePrize(p) {
   claimResume = null;
   audio.play('bingo');
   audio.play('applause');
-  speech.speakStatus('¡Bingo! Enhorabuena a los ganadores. La partida ha terminado.');
+  speech.speakStatus(winText('bingo', settings.prizeBingo));
   renderGame();
   const choice = await celebrations.bingo({ ...opts, drawn: engine.drawn, startedAt: p.stats.startedAt, finishedAt: p.stats.finishedAt, gameNumber: p.stats.gameNumber });
   if (choice === 'new' && await startRemoteGame(engine.room?.settings.cardMode || 'physical')) await routeAfterNewGame();
