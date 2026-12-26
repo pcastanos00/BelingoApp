@@ -494,7 +494,7 @@ function startNewGame() {
 }
 
 function chooseMode() {
-  const online = engine.remote && conn.connected;
+  const online = engine.remote && conn.available;
   const opt = (mode, ico, title, text, enabled = true) => `<button class="mode-opt" data-mode="${mode}" ${enabled ? '' : 'disabled'}>
       <span class="mode-ico">${ico}</span><b>${title}</b><span>${text}</span></button>`;
   return dialog.open({
