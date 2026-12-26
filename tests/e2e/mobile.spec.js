@@ -18,6 +18,30 @@ test('el host móvil cabe en 390 x 664 sin perder acciones', async ({ page }) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
+test('la sala de espera del host ocupa una columna y muestra un QR grande', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.addInitScript(() => {
+    localStorage.clear();
+    localStorage.setItem('bingo-90:settings', JSON.stringify({ speech: false }));
+  });
+  await page.goto('/host');
+  await page.getByRole('button', { name: 'Nueva partida' }).click();
+  await page.locator('[data-mode="digital"]').click();
+  await expect(page.locator('#lobby')).toBeVisible();
+  const layout = await page.evaluate(() => {
+    const rect = (selector) => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height };
+    };
+    return { join: rect('.lobby-join'), players: rect('.lobby-players'), qr: rect('.lobby-join .qr-card') };
+  });
+  expect(layout.join.width).toBeGreaterThan(350);
+  expect(layout.players.width).toBeGreaterThan(350);
+  expect(layout.players.y).toBeGreaterThan(layout.join.y + 200);
+  expect(layout.qr.width).toBeGreaterThan(170);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
 test('el jugador puede unirse sin bajar y entra con la carta bajo la cabecera', async ({ browser }) => {
   const host = await browser.newPage({ viewport: { width: 1366, height: 768 } });
   await host.goto('/host');

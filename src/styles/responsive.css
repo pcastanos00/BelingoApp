@@ -66,6 +66,45 @@
   .cg-steps { overflow: visible; }
   .cg-actions { position: sticky; bottom: 0; z-index: 2; backdrop-filter: blur(10px); background: rgba(4, 11, 23, 0.92); }
   .cg-preview { overflow: visible; }
+  .lobby {
+    display: block;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+  }
+  .lobby-top {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    margin: -12px -14px 10px;
+    padding: 10px 14px;
+    background: rgba(7, 20, 38, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .lobby-top .lobby-brand { font-size: 26px; }
+  .lobby-mode { max-width: 42%; padding: 6px 10px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lobby-join { width: 100%; min-height: auto; padding: 8px 0 22px; }
+  .lobby-join h1 { margin-bottom: 12px; font-size: 25px; }
+  .lobby-join .qr { width: min(52vw, 190px); }
+  .lobby-join .qr-card { padding: 10px; border-radius: 20px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8), 0 0 0 5px rgba(255, 202, 69, 0.16); }
+  .lobby-join .room-code { margin-top: 14px; font-size: 38px; letter-spacing: 0.1em; }
+  .lobby-join .join-url { width: 100%; font-size: 13px; overflow-wrap: anywhere; }
+  .lobby-join .join-help { margin-top: 10px; max-width: 32ch; font-size: 14px; }
+  .lobby-players { width: 100%; min-height: 0; padding: 16px; border-radius: 18px; }
+  .lobby-players > header h2 { font-size: 22px; }
+  .lobby-players .roster-empty { min-height: 86px; font-size: 14px; }
+  .lobby-players .roster { min-height: 0; max-height: none; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .lobby-settings { grid-template-columns: 1fr; gap: 0; }
+  .lobby-settings .ls-row { min-height: 48px; }
+  .lobby-settings .ls-row > span { max-width: 42%; }
+  .lobby-settings .ls-row .segmented { max-width: 58%; }
+  .lobby-settings .ls-row .segmented span { padding: 7px 6px; font-size: 11px; }
+  .lobby-start { position: sticky; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 4; margin-top: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+  .welcome-banner { position: fixed; left: 50%; top: auto; bottom: calc(18px + env(safe-area-inset-bottom)); width: calc(100% - 28px); padding: 12px 18px 12px 12px; }
+  .wb-avatar { width: 64px; height: 64px; }
+  .wb-text b { font-size: 28px; }
   .mode-dialog { max-height: calc(100dvh - 24px); padding: 18px; }
   .mode-dialog .dlg-head { margin-bottom: 14px; }
   .modes { grid-template-columns: 1fr; gap: 9px; margin-top: 0; }
