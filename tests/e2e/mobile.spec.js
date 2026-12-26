@@ -53,6 +53,7 @@ test('el jugador puede unirse sin bajar y entra con la carta bajo la cabecera', 
   await host.getByRole('button', { name: 'Nueva partida' }).click();
   await host.locator('[data-mode="digital"]').click();
   await expect(host.locator('#lobby')).toBeVisible();
+  await host.getByRole('button', { name: 'Ajustes', exact: true }).click();
   await host.locator('[data-setting="cardsPerPlayer"] input[value="2"] + span').click();
   const path = new URL(await host.locator('#lobby').getAttribute('data-join-url')).pathname;
 

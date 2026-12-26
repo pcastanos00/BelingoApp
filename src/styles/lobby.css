@@ -60,7 +60,9 @@
 .stepper output { min-width: 32px; text-align: center; font-family: var(--font-num); font-weight: 700; font-size: 18px; }
 .lobby-start { margin-top: 14px; width: 100%; }
 .lobby-start:disabled { filter: saturate(0.3) brightness(0.7); cursor: not-allowed; }
-.lobby-settings-toggle { margin-left: auto; }
+.lobby-settings-toggle { margin-left: auto; background: transparent; border-color: var(--line-2); }
+.lobby-settings-toggle:hover { background: rgba(255, 255, 255, 0.07); }
+.lobby-settings-toggle[aria-expanded='true'] { color: var(--gold); border-color: rgba(255, 202, 69, 0.45); }
 
 .welcome-banner {
   position: absolute; left: 50%; top: clamp(60px, 9vh, 110px); z-index: 5; translate: -50% 0;

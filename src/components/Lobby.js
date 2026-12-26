@@ -18,7 +18,7 @@ export class Lobby {
       <header class="lobby-top">
         <button class="btn btn-ghost" data-lobby="back">${icon('back')}<span>Inicio</span></button>
         <div class="lobby-brand">BELINGO<span>90</span></div>
-        <button class="btn btn-ghost lobby-settings-toggle" data-lobby="settings" aria-expanded="false">${icon('settings')}<span>Ajustes</span></button>
+        <button class="icon-btn lobby-settings-toggle" data-lobby="settings" aria-label="Ajustes" title="Ajustes" aria-expanded="false">${icon('settings')}</button>
       </header>
       <section class="lobby-join">
         <h1>Escanea para entrar</h1>
@@ -61,7 +61,8 @@ export class Lobby {
         settings.hidden = !settings.hidden;
         const toggle = this.root.querySelector('[data-lobby="settings"]');
         toggle.setAttribute('aria-expanded', String(!settings.hidden));
-        toggle.querySelector('span').textContent = settings.hidden ? 'Ajustes' : 'Cerrar ajustes';
+        toggle.ariaLabel = settings.hidden ? 'Ajustes' : 'Cerrar ajustes';
+        toggle.title = settings.hidden ? 'Ajustes' : 'Cerrar ajustes';
       }
       const step = e.target.closest('[data-step]');
       if (step && this.view) this.setSetting({ maxPlayers: this.view.settings.maxPlayers + Number(step.dataset.step) * (this.view.settings.maxPlayers >= 20 ? 5 : 1) });
@@ -104,7 +105,8 @@ export class Lobby {
     settings.hidden = true;
     const toggle = this.root.querySelector('[data-lobby="settings"]');
     toggle.setAttribute('aria-expanded', String(!settings.hidden));
-    toggle.querySelector('span').textContent = 'Ajustes';
+    toggle.ariaLabel = 'Ajustes';
+    toggle.title = 'Ajustes';
     this.update(view, { intro: true });
     this.renderJoin();
   }
