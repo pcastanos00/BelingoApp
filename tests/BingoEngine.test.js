@@ -226,7 +226,7 @@ describe('Locutor', async () => {
       getVoices: () => [],
       addEventListener() {},
       resume() {},
-      speak: (u) => spoken.push(u),
+      speak: (u) => { spoken.push(u); u.onend?.(); },
     };
     globalThis.window.speechSynthesis = globalThis.speechSynthesis;
     globalThis.SpeechSynthesisUtterance = class {
@@ -238,7 +238,7 @@ describe('Locutor', async () => {
       handlers.pointerdown();
       expect(manager.unlocked).toBe(true);
       expect(spoken).toHaveLength(1);
-      expect(spoken[0]).toMatchObject({ text: '.', volume: 0.01, lang: 'es-ES' });
+      expect(spoken[0]).toMatchObject({ text: ' ', volume: 0.01, lang: 'es-ES' });
     } finally {
       globalThis.window = oldWindow;
       globalThis.speechSynthesis = oldSpeech;
@@ -264,6 +264,7 @@ describe('Locutor', async () => {
     const manager = Object.create(SpeechManager.prototype);
     manager.supported = true;
     manager.settings = { speech: true, muted: true };
+    manager.unlock = async () => true;
     const spoken = [];
     manager.sayOne = async (text) => spoken.push(text);
 

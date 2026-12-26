@@ -36,6 +36,7 @@ export class SpeechManager {
     this.supported = 'speechSynthesis' in window;
     this.listeners = new Set();
     this.unlocked = false;
+    this.unlockPromise = null;
     if (this.supported) {
       this.loadVoices();
       speechSynthesis.addEventListener?.('voiceschanged', () => this.loadVoices());
@@ -48,28 +49,45 @@ export class SpeechManager {
 
   /**
    * Safari blocks later speech calls unless the speech engine was first invoked
-   * inside a user gesture. A zero-volume utterance authorises it without saying anything.
+   * inside a user gesture. Keep this utterance in the queue until Safari releases
+   * the engine so the first real phrase cannot be swallowed by it.
    */
   unlock() {
-    if (!this.supported || this.unlocked) return;
+    if (!this.supported) return Promise.resolve(false);
+    if (this.unlockPromise) return this.unlockPromise;
     this.unlocked = true;
-    try {
-      speechSynthesis.resume();
-      const utterance = new SpeechSynthesisUtterance('.');
-      utterance.lang = 'es-ES';
-      utterance.volume = 0.01;
-      utterance.rate = 2;
-      speechSynthesis.speak(utterance);
-    } catch {
-      this.unlocked = false;
-    }
+    this.unlockPromise = new Promise((resolve) => {
+      try {
+        speechSynthesis.resume();
+        const utterance = new SpeechSynthesisUtterance(' ');
+        utterance.lang = 'es-ES';
+        utterance.volume = 0.01;
+        utterance.rate = 2;
+        const finish = (ok) => {
+          clearTimeout(guard);
+          if (!ok) {
+            this.unlocked = false;
+            this.unlockPromise = null;
+          }
+          resolve(ok);
+        };
+        const guard = setTimeout(() => finish(true), 1200);
+        utterance.onend = () => finish(true);
+        utterance.onerror = () => finish(false);
+        speechSynthesis.speak(utterance);
+      } catch {
+        this.unlocked = false;
+        this.unlockPromise = null;
+        resolve(false);
+      }
+    });
+    return this.unlockPromise;
   }
 
-  testVoice() {
+  async testVoice() {
     if (!this.supported) return Promise.resolve(false);
-    this.unlock();
-    this.unlocked = true;
-    return this.sayOne('Prueba de voz. El cuarenta y dos.').then(() => true);
+    if (!await this.unlock()) return false;
+    return this.sayOne('Prueba de voz. El cuarenta y dos.');
   }
 
   onVoices(fn) { this.listeners.add(fn); }
@@ -102,12 +120,12 @@ export class SpeechManager {
 
   sayOne(text, onStart) {
     return new Promise((resolve) => {
+      speechSynthesis.resume();
       const u = this.makeUtterance(text);
-      // Some engines never fire "end"; cap the wait so the game never stalls.
-      const guard = setTimeout(resolve, 2500 + text.length * 120);
-      const done = () => { clearTimeout(guard); resolve(); };
-      u.onend = done;
-      u.onerror = done;
+      const guard = setTimeout(() => resolve(false), 2500 + text.length * 120);
+      const done = (ok) => { clearTimeout(guard); resolve(ok); };
+      u.onend = () => done(true);
+      u.onerror = () => done(false);
       if (onStart) u.onstart = onStart;
       speechSynthesis.speak(u);
     });
@@ -116,7 +134,7 @@ export class SpeechManager {
   speakStatus(text) {
     this.queue = (this.queue || Promise.resolve()).then(async () => {
       const enabled = this.supported && this.settings.speech && !this.settings.muted;
-      if (enabled) await this.sayOne(text);
+      if (enabled && await this.unlock()) await this.sayOne(text);
     });
     return this.queue;
   }
@@ -132,6 +150,7 @@ export class SpeechManager {
         if (phrase) setTimeout(() => onPhrase?.(), 450);
         return;
       }
+      if (!await this.unlock()) return;
       const head = callText(number);
       if (phrase) {
         if (this.settings.announcer === 'picante') {
