@@ -82,6 +82,7 @@ app.innerHTML = `
       <button class="room-chip" id="room-chip" data-act="room" hidden></button>
       <button class="mode-chip" id="mode-chip" data-act="toggle-mode" title="Cambiar modo (A)"></button>
       <button class="icon-btn" id="mute-btn" data-act="mute" title="Silenciar (M)"></button>
+      <button class="icon-btn" id="pause-btn" data-act="pause" aria-label="Pausar partida" title="Pausar partida">${icon('pause')}</button>
       <button class="icon-btn" data-act="settings" aria-label="Configuración" title="Configuración">${icon('settings')}</button>
       <button class="icon-btn" data-act="fullscreen" aria-label="Pantalla completa" title="Pantalla completa (F)">${icon('maximize')}</button>
     </div>
@@ -136,6 +137,7 @@ let autoRunning = false;
 let countdown = null;
 let claimResume = null;
 let lobby = null;
+let announcedStartKey = null;
 const seenEvents = new Set();
 
 const DrumClass = hasWebGL ? BingoDrum : FallbackDrum;
@@ -206,6 +208,7 @@ async function enterGame({ cinematic = true } = {}) {
   if (!animationsOn() || !cinematic) {
     show('game');
     renderGame();
+    announceGameStart();
     return;
   }
   const wipe = $('#wipe');
@@ -217,7 +220,17 @@ async function enterGame({ cinematic = true } = {}) {
   await tl;
   show('game');
   renderGame();
+  announceGameStart();
   gsap.set(['.home-copy > *', '#home-drum'], { clearProps: 'all' });
+}
+
+function announceGameStart() {
+  if (engine.drawn.length || engine.isFinished) return;
+  const key = `${engine.state.gameNumber}-${engine.state.startedAt}`;
+  if (announcedStartKey === key) return;
+  announcedStartKey = key;
+  announce('Empieza la partida. ¡Mucha suerte!');
+  speech.speakStatus('Empieza la partida. ¡Mucha suerte!');
   const tl2 = gsap.timeline();
   tl2.to(wipe, { clipPath: 'circle(0% at 30% 50%)', duration: 0.6, ease: 'power3.out' }, 0)
     .set(wipe, { display: 'none' })
@@ -280,6 +293,12 @@ function renderControls() {
   $('#mute-btn').innerHTML = icon(muted ? 'mute' : 'volume');
   $('#mute-btn').setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar');
   $('#mute-btn').classList.toggle('is-off', muted);
+  const paused = phase === PHASES.PAUSADO;
+  const pauseBtn = $('#pause-btn');
+  pauseBtn.innerHTML = icon(paused ? 'play' : 'pause');
+  pauseBtn.disabled = busy || engine.isFinished || phase === PHASES.INICIO;
+  pauseBtn.setAttribute('aria-label', paused ? 'Reanudar partida' : 'Pausar partida');
+  pauseBtn.title = paused ? 'Reanudar partida' : 'Pausar partida';
 
   const noBalls = !engine.drawn.length;
   const checkingPrize = engine.remote && engine.onHold;
@@ -404,7 +423,33 @@ function pauseAuto({ silent = false } = {}) {
   if (!busy) engine.pause();
   save();
   renderControls();
-  if (!silent) announce('Extracción automática en pausa');
+  if (!silent) {
+    announce('Partida en pausa');
+    speech.speakStatus('Partida en pausa.');
+  }
+}
+
+function togglePause() {
+  if (busy || engine.isFinished) return;
+  if (engine.phase === PHASES.PAUSADO) {
+    if (settings.mode === 'auto') {
+      startAuto();
+    } else {
+      engine.resume();
+      save();
+      renderControls();
+    }
+    announce('Partida reanudada');
+    speech.speakStatus('Se reanuda la partida.');
+    return;
+  }
+  autoRunning = false;
+  cancelCountdown();
+  if (!engine.pause()) return;
+  save();
+  renderControls();
+  announce('Partida en pausa');
+  speech.speakStatus('Partida en pausa.');
 }
 
 function setMode(mode) {
@@ -474,6 +519,7 @@ async function draw() {
     autoRunning = false;
     renderControls();
     toast('Se han extraído las 90 bolas. Fin de la partida.', 5000);
+    speech.speakStatus('Se acabó la partida. Se han cantado las noventa bolas.');
     return;
   }
   if (engine.phase === PHASES.MOSTRANDO && autoRunning) scheduleNext();
@@ -655,6 +701,7 @@ async function openCheck(kind) {
       renderGame();
       audio.play('line');
       audio.play('applause', { volume: 0.6 });
+      speech.speakStatus('¡Línea! Enhorabuena.');
       await celebrations.line({ cardLabel: result.label });
       if (wasRunning) startAuto();
       else if (settings.mode === 'auto') engine.pause();
@@ -665,6 +712,7 @@ async function openCheck(kind) {
       renderGame();
       audio.play('bingo');
       audio.play('applause');
+      speech.speakStatus('¡Bingo! Enhorabuena a los ganadores. La partida ha terminado.');
       const choice = await celebrations.bingo({ ...engine.state, drawn: engine.drawn, cardLabel: result.label });
       if (choice === 'new') startNewGame();
       renderGame();
@@ -840,6 +888,7 @@ const actions = {
   },
   'toggle-auto': () => setMode(settings.mode === 'auto' ? 'manual' : 'auto'),
   'toggle-mode': () => setMode(settings.mode === 'auto' ? 'manual' : 'auto'),
+  pause: togglePause,
   mute: () => {
     settings.muted = !settings.muted;
     if (settings.muted) speech.stop();
@@ -1002,6 +1051,7 @@ async function onRemotePrize(p) {
   if (p.kind === 'line') {
     audio.play('line');
     audio.play('applause', { volume: 0.6 });
+    speech.speakStatus('¡Línea! Enhorabuena.');
     renderGame();
     await celebrations.line({ ...opts, drawn: engine.drawn });
     await engine.continue();
@@ -1011,6 +1061,7 @@ async function onRemotePrize(p) {
   claimResume = null;
   audio.play('bingo');
   audio.play('applause');
+  speech.speakStatus('¡Bingo! Enhorabuena a los ganadores. La partida ha terminado.');
   renderGame();
   const choice = await celebrations.bingo({ ...opts, drawn: engine.drawn, startedAt: p.stats.startedAt, finishedAt: p.stats.finishedAt, gameNumber: p.stats.gameNumber });
   if (choice === 'new' && await startRemoteGame(engine.room?.settings.cardMode || 'physical')) await routeAfterNewGame();

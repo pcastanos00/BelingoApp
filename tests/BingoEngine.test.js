@@ -259,4 +259,19 @@ describe('Locutor', async () => {
     manager.settings.voice = '';
     expect(manager.pickVoice()).toBe(enhanced);
   });
+
+  it('respeta el silencio en las locuciones de estado', async () => {
+    const manager = Object.create(SpeechManager.prototype);
+    manager.supported = true;
+    manager.settings = { speech: true, muted: true };
+    const spoken = [];
+    manager.sayOne = async (text) => spoken.push(text);
+
+    await manager.speakStatus('Partida en pausa.');
+    expect(spoken).toEqual([]);
+
+    manager.settings.muted = false;
+    await manager.speakStatus('Empieza la partida.');
+    expect(spoken).toEqual(['Empieza la partida.']);
+  });
 });

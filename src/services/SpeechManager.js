@@ -113,6 +113,14 @@ export class SpeechManager {
     });
   }
 
+  speakStatus(text) {
+    this.queue = (this.queue || Promise.resolve()).then(async () => {
+      const enabled = this.supported && this.settings.speech && !this.settings.muted;
+      if (enabled) await this.sayOne(text);
+    });
+    return this.queue;
+  }
+
   /**
    * Speaks "El quince, la niña bonita" (and the digits if enabled). `onPhrase` fires when the
    * phrase starts being spoken so the caption appears in sync. Calls never interrupt each other.

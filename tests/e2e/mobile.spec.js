@@ -15,6 +15,9 @@ test('el host móvil cabe en 390 x 664 sin perder acciones', async ({ page }) =>
   await page.locator('[data-mode="physical"]').click();
   await expect(page.locator('#draw-btn')).toBeInViewport();
   await expect(page.locator('.controls')).toBeInViewport();
+  await page.getByRole('button', { name: 'Pausar partida' }).click();
+  await expect(page.getByRole('button', { name: 'Reanudar partida' })).toBeVisible();
+  await page.getByRole('button', { name: 'Reanudar partida' }).click();
   const layout = await page.evaluate(() => {
     const rect = (selector) => {
       const r = document.querySelector(selector).getBoundingClientRect();

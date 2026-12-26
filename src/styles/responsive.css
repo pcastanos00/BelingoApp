@@ -44,6 +44,7 @@
   .meta-item span { font-size: 9px; }
   .topbar-actions { gap: 6px; }
   .topbar-actions .icon-btn { width: 38px; height: 38px; }
+  .topbar-actions .icon-btn[data-act='mute'] { display: none; }
   .topbar-actions .icon-btn[data-act='settings'] ~ .icon-btn { display: none; }
   .mode-chip { height: 34px; font-size: 12px; padding: 0 10px; }
   .stage { border-right: 0; border-bottom: 1px solid var(--line); }
