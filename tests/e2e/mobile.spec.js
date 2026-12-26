@@ -15,6 +15,16 @@ test('el host móvil cabe en 390 x 664 sin perder acciones', async ({ page }) =>
   await page.locator('[data-mode="physical"]').click();
   await expect(page.locator('#draw-btn')).toBeInViewport();
   await expect(page.locator('.controls')).toBeInViewport();
+  const layout = await page.evaluate(() => {
+    const rect = (selector) => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, height: r.height };
+    };
+    return { stage: rect('.stage'), board: rect('.board'), controls: rect('.controls') };
+  });
+  expect(layout.board.height).toBeGreaterThan(280);
+  expect(layout.board.top).toBeGreaterThanOrEqual(layout.stage.bottom);
+  expect(layout.controls.top).toBeGreaterThanOrEqual(layout.board.bottom);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 

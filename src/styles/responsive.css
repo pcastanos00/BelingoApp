@@ -35,7 +35,7 @@
 
   .game {
     grid-template-columns: 1fr;
-    grid-template-rows: 54px minmax(200px, 34vh) minmax(0, 1fr) auto;
+    grid-template-rows: 54px clamp(170px, 26dvh, 220px) minmax(0, 1fr) auto;
     grid-template-areas: 'top' 'stage' 'board' 'controls';
   }
   .topbar { gap: 10px; padding: 0 10px; }
@@ -47,13 +47,19 @@
   .topbar-actions .icon-btn[data-act='settings'] ~ .icon-btn { display: none; }
   .mode-chip { height: 34px; font-size: 12px; padding: 0 10px; }
   .stage { border-right: 0; border-bottom: 1px solid var(--line); }
-  .stage-foot { padding: 6px 12px; }
+  .stage-foot { min-height: 42px; padding: 4px 12px; }
   .recent .label { display: none; }
-  .recent-balls { --size: 32px; }
+  .recent-balls { --size: 28px; gap: 5px; }
   .remaining strong { font-size: 24px; }
   .remaining span { font-size: 9px; }
+  .ball-caption { display: none; }
   .board-wrap { padding: 10px; }
-  .controls { grid-template-columns: repeat(6, 1fr); grid-template-rows: 60px 46px; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .controls {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 54px 40px;
+    gap: 5px;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  }
   .draw-btn { grid-column: 1 / -1; }
   .ctrl span, .ctrl kbd { display: none; }
   .toast { bottom: 140px; }
