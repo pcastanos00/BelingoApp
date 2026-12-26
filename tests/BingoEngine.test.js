@@ -280,6 +280,7 @@ describe('Locutor', async () => {
     expect(winText('line', '50')).toBe('¡Enhorabuena por la línea! Has ganado 50 euros.');
     expect(winText('bingo', '1 €')).toBe('¡Enhorabuena por el bingo! Has ganado 1 euro.');
     expect(winText('bingo', '12,5')).toBe('¡Enhorabuena por el bingo! Has ganado 12 euros con 50 céntimos.');
+    expect(winText('bingo', 'un jamón y un vino')).toBe('¡Enhorabuena por el bingo! Has ganado un jamón y un vino.');
     expect(winText('line', '')).toBe('¡Enhorabuena por la línea!');
   });
 });

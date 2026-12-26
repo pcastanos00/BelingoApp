@@ -69,8 +69,8 @@ export class SettingsPanel {
           <label class="row switch"><span>Repetir cada número</span><input type="checkbox" name="repeatCall" role="switch"></label>
         </section>
         <section><h3>Premios</h3>
-          <label class="row"><span>Línea (€)</span><input type="text" name="prizeLine" inputmode="decimal" maxlength="12" placeholder="Sin premio" autocomplete="off"></label>
-          <label class="row"><span>Bingo (€)</span><input type="text" name="prizeBingo" inputmode="decimal" maxlength="12" placeholder="Sin premio" autocomplete="off"></label>
+          <label class="row prize"><span>Premio de la línea</span><input type="text" name="prizeLine" maxlength="80" placeholder="Ej. un chorizo y un vino" autocomplete="off"></label>
+          <label class="row prize"><span>Premio del bingo</span><input type="text" name="prizeBingo" maxlength="80" placeholder="Ej. un jamón y un vino" autocomplete="off"></label>
         </section>
         <section><h3>Sonido</h3>
           <label class="row range"><span>Volumen de efectos <output data-for="effectsVolume"></output></span><input type="range" name="effectsVolume" min="0" max="1" step="0.05"></label>
