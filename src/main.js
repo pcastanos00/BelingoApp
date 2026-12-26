@@ -506,7 +506,7 @@ function chooseMode() {
         ${opt('digital', '<i class="mini-phone"></i>', 'Cartones digitales', 'Cada jugador entra con su móvil.', online)}
         ${opt('both', '<i class="mini-card"></i><i class="mini-phone"></i>', 'Ambos', 'Papel y móviles en la misma partida.', online)}
       </div>
-      ${online ? '' : '<p class="mode-note">Para jugar con móviles, arranca el servidor local con <b>npm run dev</b> y abre esta pantalla desde él.</p>'}`,
+    `,
     setup: (root, close) => {
       root.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => close(b.dataset.mode)));
       root.querySelector('[data-dlg="cancel"]').addEventListener('click', () => close(null));

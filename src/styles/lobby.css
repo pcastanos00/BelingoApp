@@ -88,11 +88,13 @@
 }
 .mode-opt:hover:not(:disabled), .mode-opt:focus-visible { border-color: var(--gold); background: rgba(255, 202, 69, 0.08); }
 .mode-opt:disabled { opacity: 0.45; cursor: not-allowed; }
-.mode-ico { display: flex; gap: 6px; height: 54px; align-items: center; }
+.mode-ico { position: relative; display: flex; gap: 6px; width: 54px; height: 54px; align-items: center; justify-content: center; }
 .mode-ico .mini-card { width: 46px; height: 32px; border-radius: 5px; background: #fffdf7; box-shadow: inset 0 0 0 2px #1d2635; position: relative; }
 .mode-ico .mini-card::after { content: ''; position: absolute; inset: 6px; background: repeating-linear-gradient(90deg, #1d2635 0 3px, transparent 3px 8px); opacity: 0.35; }
 .mode-ico .mini-phone { width: 30px; height: 52px; border-radius: 7px; background: #0c1f3a; box-shadow: inset 0 0 0 2px var(--gold); position: relative; }
 .mode-ico .mini-phone::after { content: ''; position: absolute; inset: 9px 5px; background: #fffdf7; border-radius: 2px; }
+.mode-opt[data-mode='both'] .mode-ico .mini-phone { width: 27px; height: 48px; transform: translateX(-7px); }
+.mode-opt[data-mode='both'] .mode-ico .mini-card { position: absolute; z-index: 1; right: -1px; bottom: 3px; width: 32px; height: 24px; }
 .mode-opt b { font-family: var(--font-num); font-size: 21px; }
 .mode-opt span { color: var(--muted); font-size: 15px; line-height: 1.4; }
 .mode-note { margin: 14px 0 0; color: var(--gold-2); font-size: 14px; }

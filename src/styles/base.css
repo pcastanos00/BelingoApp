@@ -32,6 +32,8 @@ kbd {
 
 .icon-btn {
   width: 44px; height: 44px;
+  min-width: 44px;
+  flex: none;
   display: grid; place-items: center;
   border-radius: 50%;
   color: var(--warm);
