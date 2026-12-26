@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { BingoEngine, PHASES, secureRandomInt } from '../src/core/BingoEngine.js';
 import { generateCard, generateSeries, generateCards } from '../src/core/CardGenerator.js';
-import { callText, numberToWords, SpeechManager } from '../src/services/SpeechManager.js';
+import { callText, numberToWords, spanishVoiceScore, SpeechManager } from '../src/services/SpeechManager.js';
 
 function drawOne(engine) {
   const n = engine.beginDraw();
@@ -244,5 +244,19 @@ describe('Locutor', async () => {
       globalThis.speechSynthesis = oldSpeech;
       globalThis.SpeechSynthesisUtterance = oldUtterance;
     }
+  });
+
+  it('prioriza una voz española mejorada sobre la compacta', () => {
+    const compact = { name: 'Mónica', lang: 'es-ES', voiceURI: 'com.apple.voice.compact.es-ES.Monica', localService: true };
+    const enhanced = { name: 'Mónica (Mejorada)', lang: 'es-ES', voiceURI: 'com.apple.voice.enhanced.es-ES.Monica', localService: true };
+    expect(spanishVoiceScore(enhanced)).toBeGreaterThan(spanishVoiceScore(compact));
+
+    const manager = Object.create(SpeechManager.prototype);
+    manager.settings = { voice: compact.voiceURI };
+    manager.voices = [enhanced, compact];
+    expect(manager.pickVoice()).toBe(compact);
+
+    manager.settings.voice = '';
+    expect(manager.pickVoice()).toBe(enhanced);
   });
 });

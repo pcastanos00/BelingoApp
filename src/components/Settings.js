@@ -129,7 +129,7 @@ export class SettingsPanel {
   refreshVoices() {
     const select = this.el.querySelector('[name="voice"]');
     const voices = this.speech.voices;
-    select.innerHTML = `<option value="">${voices.length ? 'Automática (español)' : 'Sin voces en español'}</option>`
+    select.innerHTML = `<option value="">${voices.length ? 'Automática (la voz más natural)' : 'Sin voces en español'}</option>`
       + voices.map((v) => `<option value="${v.voiceURI}">${v.name} · ${v.lang}</option>`).join('');
     select.value = this.settings.voice;
     if (select.value !== this.settings.voice) select.value = '';

@@ -17,6 +17,18 @@ export function callText(n, withDigits = false) {
   return `${full}. ${digits.charAt(0).toUpperCase()}${digits.slice(1)}`;
 }
 
+export function spanishVoiceScore(voice) {
+  const identity = `${voice.name || ''} ${voice.voiceURI || ''}`.toLowerCase();
+  let score = 0;
+  if (/es[-_]es/i.test(voice.lang || '')) score += 30;
+  if (/enhanced|premium|mejorad|natural|neural/.test(identity)) score += 100;
+  if (/google|microsoft/.test(identity)) score += 30;
+  if (/compact|sapi/.test(identity)) score -= 40;
+  if (voice.localService) score += 10;
+  if (voice.default) score += 5;
+  return score;
+}
+
 export class SpeechManager {
   constructor(settings) {
     this.settings = settings;
@@ -64,7 +76,9 @@ export class SpeechManager {
 
   loadVoices() {
     const all = speechSynthesis.getVoices();
-    this.voices = all.filter((v) => /^es\b|^es[-_]/i.test(v.lang));
+    this.voices = all
+      .filter((v) => /^es\b|^es[-_]/i.test(v.lang))
+      .sort((a, b) => spanishVoiceScore(b) - spanishVoiceScore(a));
     this.listeners.forEach((fn) => fn(this.voices));
   }
 
@@ -72,7 +86,6 @@ export class SpeechManager {
 
   pickVoice() {
     return this.voices.find((v) => v.voiceURI === this.settings.voice)
-      || this.voices.find((v) => /es[-_]ES/i.test(v.lang))
       || this.voices[0]
       || null;
   }
