@@ -66,4 +66,22 @@
   .cg-steps { overflow: visible; }
   .cg-actions { position: sticky; bottom: 0; z-index: 2; backdrop-filter: blur(10px); background: rgba(4, 11, 23, 0.92); }
   .cg-preview { overflow: visible; }
+  .mode-dialog { max-height: calc(100dvh - 24px); padding: 18px; }
+  .mode-dialog .dlg-head { margin-bottom: 14px; }
+  .modes { grid-template-columns: 1fr; gap: 9px; margin-top: 0; }
+  .mode-opt {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+    min-height: 92px;
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+  .mode-ico { grid-row: 1 / 3; height: 54px; }
+  .mode-opt b { font-size: 18px; align-self: end; }
+  .mode-opt > span:last-child { font-size: 14px; line-height: 1.3; align-self: start; }
+  .mode-note { margin-top: 10px; }
 }

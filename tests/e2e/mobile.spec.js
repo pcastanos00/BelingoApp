@@ -9,6 +9,9 @@ test('el host móvil cabe en 390 x 664 sin perder acciones', async ({ page }) =>
   await page.goto('/host?offline');
   await expect(page.getByRole('button', { name: 'Nueva partida' })).toBeInViewport();
   await page.getByRole('button', { name: 'Nueva partida' }).click();
+  await expect(page.locator('[data-mode="physical"]')).toBeInViewport();
+  await expect(page.locator('[data-mode="digital"]')).toBeInViewport();
+  await expect(page.locator('[data-mode="both"]')).toBeInViewport();
   await page.locator('[data-mode="physical"]').click();
   await expect(page.locator('#draw-btn')).toBeInViewport();
   await expect(page.locator('.controls')).toBeInViewport();

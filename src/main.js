@@ -502,9 +502,9 @@ function chooseMode() {
     html: `<header class="dlg-head"><div><h2>¿Con qué cartones vais a jugar?</h2></div>
       <button class="icon-btn" data-dlg="cancel" aria-label="Cerrar">${icon('close')}</button></header>
       <div class="modes">
-        ${opt('physical', '<i class="mini-card"></i>', 'Cartones físicos', 'Cartones de papel. El organizador comprueba los premios en pantalla.')}
-        ${opt('digital', '<i class="mini-phone"></i>', 'Cartones digitales', 'Cada jugador se une con su móvil escaneando un código QR.', online)}
-        ${opt('both', '<i class="mini-card"></i><i class="mini-phone"></i>', 'Ambos a la vez', 'Unos juegan en papel y otros con el móvil en la misma partida.', online)}
+        ${opt('physical', '<i class="mini-card"></i>', 'Cartones físicos', 'Jugar con papel.')}
+        ${opt('digital', '<i class="mini-phone"></i>', 'Cartones digitales', 'Cada jugador entra con su móvil.', online)}
+        ${opt('both', '<i class="mini-card"></i><i class="mini-phone"></i>', 'Ambos', 'Papel y móviles en la misma partida.', online)}
       </div>
       ${online ? '' : '<p class="mode-note">Para jugar con móviles, arranca el servidor local con <b>npm run dev</b> y abre esta pantalla desde él.</p>'}`,
     setup: (root, close) => {
