@@ -3,8 +3,6 @@ import { avatarSvg } from '../shared/avatars.js';
 import { icon } from '../utils/icons.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const MODE_LABEL = { digital: 'Cartones digitales', both: 'Cartones físicos y digitales', physical: 'Cartones físicos' };
-
 /** TV waiting room: QR, room code, LAN address, live player roster and room settings. */
 export class Lobby {
   constructor(root, conn, storage, { onStart, onBack }) {
@@ -20,7 +18,6 @@ export class Lobby {
       <header class="lobby-top">
         <button class="btn btn-ghost" data-lobby="back">${icon('back')}<span>Inicio</span></button>
         <div class="lobby-brand">BELINGO<span>90</span></div>
-        <span class="lobby-mode" id="lobby-mode"></span>
       </header>
       <section class="lobby-join">
         <h1>Únete con tu móvil</h1>
@@ -34,7 +31,7 @@ export class Lobby {
       <section class="lobby-players">
         <header><h2>Jugadores</h2><span class="player-count" id="lobby-count"></span></header>
         <ul class="roster" id="lobby-roster"></ul>
-        <p class="roster-empty" id="lobby-empty"><span class="pulse"></span>Esperando a los primeros jugadores…</p>
+        <p class="roster-empty" id="lobby-empty">Sin jugadores aún.</p>
         <div class="lobby-settings">
           <div class="ls-row"><span>Cartones por persona</span><div class="segmented small" data-setting="cardsPerPlayer">${[1, 2, 3, 4, 5, 6].map((n) => `<label><input type="radio" name="ls-cards" value="${n}"><span>${n}</span></label>`).join('')}</div></div>
           <div class="ls-row"><span>Marcado</span><div class="segmented small" data-setting="marking">
@@ -142,7 +139,6 @@ export class Lobby {
     const first = !this.view || this.view.code !== view.code;
     this.view = view;
     const s = view.settings;
-    this.root.querySelector('#lobby-mode').textContent = MODE_LABEL[s.cardMode] || '';
     this.root.querySelector('#lobby-count').textContent = `${view.players.length} / ${s.maxPlayers}`;
     this.root.querySelector('#lobby-max').textContent = s.maxPlayers;
     this.root.querySelector('#lobby-lock').checked = s.locked;
