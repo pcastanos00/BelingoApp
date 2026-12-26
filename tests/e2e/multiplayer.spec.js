@@ -72,6 +72,7 @@ test('el anfitrión crea una sala digital y muestra un QR con la IP local', asyn
   expect(url).not.toMatch(/localhost|127\.0\.0\.1/);
   await expect(tv.locator('#lobby-code')).toHaveText(/^[A-Z0-9]{6}$/);
   session = await tv.evaluate(() => JSON.parse(localStorage.getItem('bingo-90:host:session')));
+  await tv.locator('[data-lobby="settings"]').click();
   await tv.locator('[data-setting="cardsPerPlayer"] input[value="2"] + span').click();
   await tv.locator('[data-setting="tieWindowMs"] input[value="3000"] + span').click();
   await expect(tv.locator('[data-setting="cardsPerPlayer"] input[value="2"]')).toBeChecked();

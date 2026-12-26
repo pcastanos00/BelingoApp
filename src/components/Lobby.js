@@ -18,21 +18,22 @@ export class Lobby {
       <header class="lobby-top">
         <button class="btn btn-ghost" data-lobby="back">${icon('back')}<span>Inicio</span></button>
         <div class="lobby-brand">BELINGO<span>90</span></div>
+        <button class="btn btn-ghost lobby-settings-toggle" data-lobby="settings" aria-expanded="false">${icon('settings')}<span>Ajustes</span></button>
       </header>
       <section class="lobby-join">
-        <h1>Únete con tu móvil</h1>
+        <h1>Escanea para entrar</h1>
         <div class="qr-card"><div class="qr" id="lobby-qr" role="img" aria-label="Código QR para unirse"></div></div>
         
         <p class="room-code" id="lobby-code"></p>
         <p class="join-url" id="lobby-url"></p>
         <label class="ip-pick" id="ip-pick" hidden><span>Red</span><select id="lobby-ip"></select></label>
-        <p class="join-help">Escanea el QR o abre el enlace en el móvil.</p>
+        <p class="join-help">Abre el enlace desde cualquier móvil.</p>
       </section>
       <section class="lobby-players">
         <header><h2>Jugadores</h2><span class="player-count" id="lobby-count"></span></header>
         <ul class="roster" id="lobby-roster"></ul>
         <p class="roster-empty" id="lobby-empty">Sin jugadores aún.</p>
-        <div class="lobby-settings">
+        <div class="lobby-settings" hidden>
           <div class="ls-row"><span>Cartones por persona</span><div class="segmented small" data-setting="cardsPerPlayer">${[1, 2, 3, 4, 5, 6].map((n) => `<label><input type="radio" name="ls-cards" value="${n}"><span>${n}</span></label>`).join('')}</div></div>
           <div class="ls-row"><span>Marcado</span><div class="segmented small" data-setting="marking">
             <label><input type="radio" name="ls-marking" value="manual"><span>Manual</span></label>
@@ -55,6 +56,13 @@ export class Lobby {
       const act = e.target.closest('[data-lobby]')?.dataset.lobby;
       if (act === 'back') this.onBack();
       if (act === 'start') this.onStart();
+      if (act === 'settings') {
+        const settings = this.root.querySelector('.lobby-settings');
+        settings.hidden = !settings.hidden;
+        const toggle = this.root.querySelector('[data-lobby="settings"]');
+        toggle.setAttribute('aria-expanded', String(!settings.hidden));
+        toggle.querySelector('span').textContent = settings.hidden ? 'Ajustes' : 'Cerrar ajustes';
+      }
       const step = e.target.closest('[data-step]');
       if (step && this.view) this.setSetting({ maxPlayers: this.view.settings.maxPlayers + Number(step.dataset.step) * (this.view.settings.maxPlayers >= 20 ? 5 : 1) });
       const kick = e.target.closest('[data-kick]');
@@ -92,6 +100,11 @@ export class Lobby {
 
   async show(view) {
     if (!this.net) this.net = await this.conn.network();
+    const settings = this.root.querySelector('.lobby-settings');
+    settings.hidden = true;
+    const toggle = this.root.querySelector('[data-lobby="settings"]');
+    toggle.setAttribute('aria-expanded', String(!settings.hidden));
+    toggle.querySelector('span').textContent = 'Ajustes';
     this.update(view, { intro: true });
     this.renderJoin();
   }
