@@ -66,6 +66,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&a
 let toastTimer;
 function toast(text, ms = 3500) {
   const el = $('#p-toast');
+  el.classList.toggle('over-game', view.classList.contains('v-game'));
   el.textContent = text;
   el.hidden = false;
   gsap.fromTo(el, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' });
@@ -174,6 +175,7 @@ function renderJoin(code, error = '') {
     write(SESSION_KEY, session);
     applyState(res.state, { welcome: true });
   });
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
 }
 
 /* ---------- Waiting room ---------- */
@@ -204,6 +206,7 @@ function renderWaiting({ welcome = false } = {}) {
     vibrate([15, 40, 15]);
   }
   cardsKey = '';
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
 }
 
 function connDot() {
@@ -267,6 +270,7 @@ function renderGame() {
   cardsKey = '';
   updateGame();
   requestWakeLock();
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
 }
 
 function updateGame({ newBall = false } = {}) {
