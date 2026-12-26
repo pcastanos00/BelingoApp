@@ -56,3 +56,25 @@
   --muted: #d6d6d6;
   --muted-2: #b0b0b0;
 }
+
+/* Torrelodones: sala de bingo antigua, tabaco, moqueta y luz amarillenta */
+:root[data-theme='torrelodones'] {
+  --bg-0: #0a0705;
+  --bg-1: #120d08;
+  --bg-2: #1b140c;
+  --navy: #2b2015;
+  --navy-2: #3b2c1c;
+  --blue: #9b3b2a;
+  --gold: #d9a441;
+  --gold-2: #ecc97a;
+  --gold-deep: #94651b;
+  --warm: #f0e4c8;
+  --red: #c4452f;
+  --green: #7fb069;
+  --muted: #a8977b;
+  --muted-2: #75664f;
+  --line: rgba(232, 200, 140, 0.13);
+  --line-2: rgba(232, 200, 140, 0.24);
+  --panel: rgba(30, 21, 12, 0.82);
+  --spot: rgba(226, 168, 62, 0.2);
+}

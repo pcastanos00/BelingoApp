@@ -88,6 +88,7 @@ export class SettingsPanel {
             <div class="segmented small" role="radiogroup" aria-label="Tema">
               <label><input type="radio" name="theme" value="noche"><span>Noche</span></label>
               <label><input type="radio" name="theme" value="salon"><span>Salón</span></label>
+              <label><input type="radio" name="theme" value="torrelodones"><span>Torrelodones</span></label>
               <label><input type="radio" name="theme" value="contraste"><span>Contraste</span></label>
             </div></div>
           <button class="btn btn-ghost wide" data-act="fullscreen">${icon('maximize')}<span>Pantalla completa</span></button>
